@@ -1,0 +1,1802 @@
+[
+  {
+    "id": 1,
+    "name": "Bench Press",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": ["Front Delts", "Triceps"],
+    "equipment": "Barbell",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 2,
+    "name": "Incline Bench Press",
+    "targetMuscle": "Upper Chest",
+    "secondaryMuscles": ["Front Delts", "Triceps"],
+    "equipment": "Barbell",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 3,
+    "name": "Decline Bench Press",
+    "targetMuscle": "Lower Chest",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Barbell",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 4,
+    "name": "Flat Dumbbell Press",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": ["Front Delts", "Triceps"],
+    "equipment": "Dumbbell",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 5,
+    "name": "Incline Dumbbell Press",
+    "targetMuscle": "Upper Chest",
+    "secondaryMuscles": ["Front Delts", "Triceps"],
+    "equipment": "Dumbbell",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 6,
+    "name": "Decline Dumbbell Press",
+    "targetMuscle": "Lower Chest",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Dumbbell",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 7,
+    "name": "Machine Chest Press",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Machine",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 8,
+    "name": "Incline Machine Press",
+    "targetMuscle": "Upper Chest",
+    "secondaryMuscles": ["Front Delts"],
+    "equipment": "Machine",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 9,
+    "name": "Pec Deck Fly",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 10,
+    "name": "Chest Fly Machine",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 11,
+    "name": "Cable Fly",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 12,
+    "name": "Low To High Cable Fly",
+    "targetMuscle": "Upper Chest",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 13,
+    "name": "High To Low Cable Fly",
+    "targetMuscle": "Lower Chest",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 14,
+    "name": "Single Arm Cable Fly",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 15,
+    "name": "Push Up",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": ["Triceps", "Front Delts"],
+    "equipment": "Bodyweight",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 16,
+    "name": "Wide Grip Push Up",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Bodyweight",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 17,
+    "name": "Decline Push Up",
+    "targetMuscle": "Upper Chest",
+    "secondaryMuscles": ["Front Delts"],
+    "equipment": "Bodyweight",
+    "category": "Chest",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 18,
+    "name": "Smith Machine Bench Press",
+    "targetMuscle": "Chest",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Smith Machine",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 19,
+    "name": "Smith Machine Incline Press",
+    "targetMuscle": "Upper Chest",
+    "secondaryMuscles": ["Front Delts"],
+    "equipment": "Smith Machine",
+    "category": "Chest",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 20,
+    "name": "Chest Dips",
+    "targetMuscle": "Lower Chest",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Dip Station",
+    "category": "Chest",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 21,
+    "name": "Overhead Barbell Press",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": ["Side Delts", "Triceps"],
+    "equipment": "Barbell",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 22,
+    "name": "Seated Barbell Press",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": ["Side Delts", "Triceps"],
+    "equipment": "Barbell",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 23,
+    "name": "Standing Dumbbell Press",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": ["Side Delts", "Triceps"],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 24,
+    "name": "Seated Dumbbell Press",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": ["Side Delts", "Triceps"],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 25,
+    "name": "Arnold Press",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": ["Side Delts", "Triceps"],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 26,
+    "name": "Dumbbell Lateral Raise",
+    "targetMuscle": "Side Delts",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 27,
+    "name": "Cable Lateral Raise",
+    "targetMuscle": "Side Delts",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 28,
+    "name": "Machine Lateral Raise",
+    "targetMuscle": "Side Delts",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 29,
+    "name": "Front Raise",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 30,
+    "name": "Barbell Front Raise",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": [],
+    "equipment": "Barbell",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 31,
+    "name": "Cable Front Raise",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 32,
+    "name": "Rear Delt Fly",
+    "targetMuscle": "Rear Delts",
+    "secondaryMuscles": ["Upper Back"],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 33,
+    "name": "Reverse Pec Deck Fly",
+    "targetMuscle": "Rear Delts",
+    "secondaryMuscles": ["Upper Back"],
+    "equipment": "Machine",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 34,
+    "name": "Cable Rear Delt Fly",
+    "targetMuscle": "Rear Delts",
+    "secondaryMuscles": ["Upper Back"],
+    "equipment": "Cable",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 35,
+    "name": "Face Pull",
+    "targetMuscle": "Rear Delts",
+    "secondaryMuscles": ["Traps", "Upper Back"],
+    "equipment": "Cable",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 36,
+    "name": "Upright Row",
+    "targetMuscle": "Side Delts",
+    "secondaryMuscles": ["Traps"],
+    "equipment": "Barbell",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 37,
+    "name": "Dumbbell Upright Row",
+    "targetMuscle": "Side Delts",
+    "secondaryMuscles": ["Traps"],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 38,
+    "name": "Machine Shoulder Press",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Machine",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 39,
+    "name": "Smith Machine Shoulder Press",
+    "targetMuscle": "Front Delts",
+    "secondaryMuscles": ["Triceps"],
+    "equipment": "Smith Machine",
+    "category": "Shoulders",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 40,
+    "name": "Y Raise",
+    "targetMuscle": "Rear Delts",
+    "secondaryMuscles": ["Traps"],
+    "equipment": "Dumbbell",
+    "category": "Shoulders",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 41,
+    "name": "Barbell Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Barbell",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 42,
+    "name": "EZ Bar Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "EZ Bar",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 43,
+    "name": "Standing Dumbbell Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 44,
+    "name": "Alternating Dumbbell Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 45,
+    "name": "Seated Dumbbell Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 46,
+    "name": "Incline Dumbbell Curl",
+    "targetMuscle": "Biceps Long Head",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Biceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 47,
+    "name": "Concentration Curl",
+    "targetMuscle": "Biceps Peak",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 48,
+    "name": "Preacher Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "EZ Bar",
+    "category": "Biceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 49,
+    "name": "Machine Preacher Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 50,
+    "name": "Cable Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Cable",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 51,
+    "name": "Rope Cable Curl",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Cable",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 52,
+    "name": "Bayesian Cable Curl",
+    "targetMuscle": "Biceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Biceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 53,
+    "name": "Hammer Curl",
+    "targetMuscle": "Brachialis",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 54,
+    "name": "Cross Body Hammer Curl",
+    "targetMuscle": "Brachialis",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 55,
+    "name": "Rope Hammer Curl",
+    "targetMuscle": "Brachialis",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Cable",
+    "category": "Biceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 56,
+    "name": "Reverse Curl",
+    "targetMuscle": "Brachioradialis",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Barbell",
+    "category": "Biceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 57,
+    "name": "EZ Bar Reverse Curl",
+    "targetMuscle": "Brachioradialis",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "EZ Bar",
+    "category": "Biceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 58,
+    "name": "Spider Curl",
+    "targetMuscle": "Biceps Peak",
+    "secondaryMuscles": [],
+    "equipment": "EZ Bar",
+    "category": "Biceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 59,
+    "name": "Drag Curl",
+    "targetMuscle": "Biceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "Barbell",
+    "category": "Biceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 60,
+    "name": "Chin Up",
+    "targetMuscle": "Biceps",
+    "secondaryMuscles": ["Lats", "Forearms"],
+    "equipment": "Bodyweight",
+    "category": "Biceps",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 61,
+    "name": "Close Grip Bench Press",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Front Delts"],
+    "equipment": "Barbell",
+    "category": "Triceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 62,
+    "name": "Skull Crusher",
+    "targetMuscle": "Triceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "EZ Bar",
+    "category": "Triceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 63,
+    "name": "Lying Tricep Extension",
+    "targetMuscle": "Triceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "Barbell",
+    "category": "Triceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 64,
+    "name": "Overhead Dumbbell Extension",
+    "targetMuscle": "Triceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 65,
+    "name": "Seated Overhead Dumbbell Extension",
+    "targetMuscle": "Triceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 66,
+    "name": "Single Arm Overhead Extension",
+    "targetMuscle": "Triceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 67,
+    "name": "Cable Pushdown",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 68,
+    "name": "Rope Pushdown",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 69,
+    "name": "Reverse Grip Pushdown",
+    "targetMuscle": "Triceps Medial Head",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Triceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 70,
+    "name": "Straight Bar Pushdown",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 71,
+    "name": "Overhead Cable Extension",
+    "targetMuscle": "Triceps Long Head",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Triceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 72,
+    "name": "Single Arm Cable Pushdown",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 73,
+    "name": "Machine Tricep Extension",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 74,
+    "name": "Bench Dips",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Front Delts"],
+    "equipment": "Bodyweight",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 75,
+    "name": "Parallel Bar Dips",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Shoulders"],
+    "equipment": "Dip Station",
+    "category": "Triceps",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 76,
+    "name": "Weighted Dips",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Shoulders"],
+    "equipment": "Dip Station",
+    "category": "Triceps",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 77,
+    "name": "Diamond Push Up",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest"],
+    "equipment": "Bodyweight",
+    "category": "Triceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 78,
+    "name": "Close Grip Push Up",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest"],
+    "equipment": "Bodyweight",
+    "category": "Triceps",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 79,
+    "name": "JM Press",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest"],
+    "equipment": "Barbell",
+    "category": "Triceps",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 80,
+    "name": "Smith Machine Close Grip Press",
+    "targetMuscle": "Triceps",
+    "secondaryMuscles": ["Chest", "Front Delts"],
+    "equipment": "Smith Machine",
+    "category": "Triceps",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 81,
+    "name": "Deadlift",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Traps", "Lower Back", "Glutes", "Hamstrings"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 82,
+    "name": "Rack Pull",
+    "targetMuscle": "Upper Back",
+    "secondaryMuscles": ["Traps", "Lower Back"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 83,
+    "name": "Pull Up",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps", "Forearms"],
+    "equipment": "Bodyweight",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 84,
+    "name": "Wide Grip Pull Up",
+    "targetMuscle": "Upper Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Bodyweight",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 85,
+    "name": "Chin Up",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Bodyweight",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 86,
+    "name": "Lat Pulldown",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 87,
+    "name": "Wide Grip Lat Pulldown",
+    "targetMuscle": "Upper Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 88,
+    "name": "Close Grip Lat Pulldown",
+    "targetMuscle": "Lower Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 89,
+    "name": "Single Arm Lat Pulldown",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 90,
+    "name": "Barbell Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats", "Biceps"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 91,
+    "name": "Pendlay Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats", "Traps"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 92,
+    "name": "T-Bar Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats", "Biceps"],
+    "equipment": "T-Bar",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 93,
+    "name": "Chest Supported T-Bar Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats"],
+    "equipment": "T-Bar",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 94,
+    "name": "Seated Cable Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats", "Biceps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 95,
+    "name": "Close Grip Seated Row",
+    "targetMuscle": "Lower Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 96,
+    "name": "Wide Grip Cable Row",
+    "targetMuscle": "Upper Back",
+    "secondaryMuscles": ["Rear Delts"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 97,
+    "name": "Single Arm Cable Row",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 98,
+    "name": "One Arm Dumbbell Row",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Dumbbell",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 99,
+    "name": "Chest Supported Dumbbell Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats"],
+    "equipment": "Dumbbell",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 100,
+    "name": "Machine Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats"],
+    "equipment": "Machine",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 101,
+    "name": "Hammer Strength Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats"],
+    "equipment": "Machine",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 102,
+    "name": "Straight Arm Pulldown",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 103,
+    "name": "Dumbbell Pullover",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Chest"],
+    "equipment": "Dumbbell",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 104,
+    "name": "Cable Pullover",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 105,
+    "name": "Meadows Row",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Upper Back"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 106,
+    "name": "Landmine Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats"],
+    "equipment": "Landmine",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 107,
+    "name": "Inverted Row",
+    "targetMuscle": "Upper Back",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Bodyweight",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 108,
+    "name": "Smith Machine Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats"],
+    "equipment": "Smith Machine",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 109,
+    "name": "Reverse Grip Barbell Row",
+    "targetMuscle": "Lower Lats",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 110,
+    "name": "Face Pull",
+    "targetMuscle": "Upper Back",
+    "secondaryMuscles": ["Rear Delts", "Traps"],
+    "equipment": "Cable",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 111,
+    "name": "Shrug",
+    "targetMuscle": "Traps",
+    "secondaryMuscles": [],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 112,
+    "name": "Dumbbell Shrug",
+    "targetMuscle": "Traps",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 113,
+    "name": "Machine Shrug",
+    "targetMuscle": "Traps",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 114,
+    "name": "Back Extension",
+    "targetMuscle": "Lower Back",
+    "secondaryMuscles": ["Glutes", "Hamstrings"],
+    "equipment": "Bodyweight",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 115,
+    "name": "Weighted Back Extension",
+    "targetMuscle": "Lower Back",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Plate",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 116,
+    "name": "Good Morning",
+    "targetMuscle": "Lower Back",
+    "secondaryMuscles": ["Hamstrings", "Glutes"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 117,
+    "name": "Romanian Deadlift",
+    "targetMuscle": "Lower Back",
+    "secondaryMuscles": ["Glutes", "Hamstrings"],
+    "equipment": "Barbell",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 118,
+    "name": "Kroc Row",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps", "Forearms"],
+    "equipment": "Dumbbell",
+    "category": "Back",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 119,
+    "name": "Iso Lateral Row",
+    "targetMuscle": "Middle Back",
+    "secondaryMuscles": ["Lats"],
+    "equipment": "Machine",
+    "category": "Back",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 120,
+    "name": "Neutral Grip Pull Up",
+    "targetMuscle": "Lats",
+    "secondaryMuscles": ["Biceps", "Forearms"],
+    "equipment": "Bodyweight",
+    "category": "Back",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 121,
+    "name": "Barbell Back Squat",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes", "Hamstrings"],
+    "equipment": "Barbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 122,
+    "name": "Front Squat",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Barbell",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 123,
+    "name": "Hack Squat",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 124,
+    "name": "Leg Press",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 125,
+    "name": "Bulgarian Split Squat",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 126,
+    "name": "Walking Lunge",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 127,
+    "name": "Smith Machine Squat",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Smith Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 128,
+    "name": "Leg Extension",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 129,
+    "name": "Sissy Squat",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": [],
+    "equipment": "Bodyweight",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 130,
+    "name": "Goblet Squat",
+    "targetMuscle": "Quadriceps",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 131,
+    "name": "Romanian Deadlift",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes", "Lower Back"],
+    "equipment": "Barbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 132,
+    "name": "Stiff Leg Deadlift",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Barbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 133,
+    "name": "Lying Leg Curl",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 134,
+    "name": "Seated Leg Curl",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 135,
+    "name": "Single Leg Curl",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 136,
+    "name": "Nordic Curl",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": [],
+    "equipment": "Bodyweight",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 137,
+    "name": "Good Morning",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes", "Lower Back"],
+    "equipment": "Barbell",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 138,
+    "name": "Kettlebell Swing",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Kettlebell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 139,
+    "name": "Glute Ham Raise",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "GHD Machine",
+    "category": "Legs",
+    "difficulty": "Advanced",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 140,
+    "name": "Single Leg Romanian Deadlift",
+    "targetMuscle": "Hamstrings",
+    "secondaryMuscles": ["Glutes"],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 141,
+    "name": "Barbell Hip Thrust",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings"],
+    "equipment": "Barbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 142,
+    "name": "Glute Bridge",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings"],
+    "equipment": "Bodyweight",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 143,
+    "name": "Single Leg Hip Thrust",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings"],
+    "equipment": "Bodyweight",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 144,
+    "name": "Cable Kickback",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 145,
+    "name": "Machine Glute Kickback",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 146,
+    "name": "Step Up",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": ["Quadriceps"],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 147,
+    "name": "Curtsy Lunge",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": ["Quadriceps"],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 148,
+    "name": "Cable Pull Through",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": ["Hamstrings"],
+    "equipment": "Cable",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 149,
+    "name": "Frog Pump",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": [],
+    "equipment": "Bodyweight",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 150,
+    "name": "Banded Lateral Walk",
+    "targetMuscle": "Glutes",
+    "secondaryMuscles": [],
+    "equipment": "Resistance Band",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 151,
+    "name": "Standing Calf Raise",
+    "targetMuscle": "Gastrocnemius",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 152,
+    "name": "Seated Calf Raise",
+    "targetMuscle": "Soleus",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 153,
+    "name": "Leg Press Calf Raise",
+    "targetMuscle": "Gastrocnemius",
+    "secondaryMuscles": [],
+    "equipment": "Leg Press Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 154,
+    "name": "Smith Machine Calf Raise",
+    "targetMuscle": "Gastrocnemius",
+    "secondaryMuscles": [],
+    "equipment": "Smith Machine",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 155,
+    "name": "Donkey Calf Raise",
+    "targetMuscle": "Gastrocnemius",
+    "secondaryMuscles": [],
+    "equipment": "Machine",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 156,
+    "name": "Single Leg Calf Raise",
+    "targetMuscle": "Gastrocnemius",
+    "secondaryMuscles": [],
+    "equipment": "Bodyweight",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 157,
+    "name": "Weighted Single Leg Calf Raise",
+    "targetMuscle": "Gastrocnemius",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 158,
+    "name": "Farmer Walk On Toes",
+    "targetMuscle": "Calves",
+    "secondaryMuscles": ["Core"],
+    "equipment": "Dumbbell",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 159,
+    "name": "Jump Rope",
+    "targetMuscle": "Calves",
+    "secondaryMuscles": ["Cardio"],
+    "equipment": "Rope",
+    "category": "Legs",
+    "difficulty": "Beginner",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 160,
+    "name": "Box Jump",
+    "targetMuscle": "Calves",
+    "secondaryMuscles": ["Quadriceps", "Glutes"],
+    "equipment": "Box",
+    "category": "Legs",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 161,
+    "name": "Barbell Wrist Curl",
+    "targetMuscle": "Forearm Flexors",
+    "secondaryMuscles": [],
+    "equipment": "Barbell",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 162,
+    "name": "Reverse Barbell Wrist Curl",
+    "targetMuscle": "Forearm Extensors",
+    "secondaryMuscles": [],
+    "equipment": "Barbell",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 163,
+    "name": "Dumbbell Wrist Curl",
+    "targetMuscle": "Forearm Flexors",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 164,
+    "name": "Reverse Dumbbell Wrist Curl",
+    "targetMuscle": "Forearm Extensors",
+    "secondaryMuscles": [],
+    "equipment": "Dumbbell",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 165,
+    "name": "Hammer Curl",
+    "targetMuscle": "Brachioradialis",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Dumbbell",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 166,
+    "name": "Cross Body Hammer Curl",
+    "targetMuscle": "Brachioradialis",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Dumbbell",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 167,
+    "name": "Reverse Curl",
+    "targetMuscle": "Brachioradialis",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "Barbell",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 168,
+    "name": "EZ Bar Reverse Curl",
+    "targetMuscle": "Brachioradialis",
+    "secondaryMuscles": ["Biceps"],
+    "equipment": "EZ Bar",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 169,
+    "name": "Behind The Back Wrist Curl",
+    "targetMuscle": "Forearm Flexors",
+    "secondaryMuscles": [],
+    "equipment": "Barbell",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 170,
+    "name": "Cable Wrist Curl",
+    "targetMuscle": "Forearm Flexors",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 171,
+    "name": "Cable Reverse Wrist Curl",
+    "targetMuscle": "Forearm Extensors",
+    "secondaryMuscles": [],
+    "equipment": "Cable",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 172,
+    "name": "Farmer's Walk",
+    "targetMuscle": "Forearms",
+    "secondaryMuscles": ["Traps", "Core"],
+    "equipment": "Dumbbell",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Compound"
+  },
+  {
+    "id": 173,
+    "name": "Heavy Barbell Hold",
+    "targetMuscle": "Grip Strength",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Barbell",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Static Hold"
+  },
+  {
+    "id": 174,
+    "name": "Dead Hang",
+    "targetMuscle": "Grip Strength",
+    "secondaryMuscles": ["Lats", "Shoulders"],
+    "equipment": "Pull Up Bar",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Static Hold"
+  },
+  {
+    "id": 175,
+    "name": "Towel Hang",
+    "targetMuscle": "Grip Strength",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Towel",
+    "category": "Forearms",
+    "difficulty": "Advanced",
+    "exerciseType": "Static Hold"
+  },
+  {
+    "id": 176,
+    "name": "Plate Pinch Hold",
+    "targetMuscle": "Grip Strength",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Weight Plate",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Static Hold"
+  },
+  {
+    "id": 177,
+    "name": "Wrist Roller",
+    "targetMuscle": "Forearm Flexors",
+    "secondaryMuscles": ["Forearm Extensors"],
+    "equipment": "Wrist Roller",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 178,
+    "name": "Finger Curl",
+    "targetMuscle": "Forearm Flexors",
+    "secondaryMuscles": ["Grip Strength"],
+    "equipment": "Barbell",
+    "category": "Forearms",
+    "difficulty": "Intermediate",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 179,
+    "name": "Hand Gripper Squeeze",
+    "targetMuscle": "Grip Strength",
+    "secondaryMuscles": ["Forearms"],
+    "equipment": "Hand Gripper",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  },
+  {
+    "id": 180,
+    "name": "Rice Bucket Forearm Drill",
+    "targetMuscle": "Forearms",
+    "secondaryMuscles": ["Grip Strength"],
+    "equipment": "Rice Bucket",
+    "category": "Forearms",
+    "difficulty": "Beginner",
+    "exerciseType": "Isolation"
+  }
+]

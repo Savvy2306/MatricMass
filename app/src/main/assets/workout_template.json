@@ -1,0 +1,45 @@
+[
+  {
+    "day": 1,
+    "bodyPart": "Chest",
+    "exercises": [
+      "Bench Press",
+      "Incline Dumbbell Press"
+    ]
+  },
+  {
+    "day": 2,
+    "bodyPart": "Back",
+    "exercises": [
+      "Deadlift",
+      "Barbell Row"
+    ]
+  },
+  {
+    "day": 3,
+    "bodyPart": "Legs",
+    "exercises": [
+      "Squat"
+    ]
+  },
+  {
+    "day": 4,
+    "bodyPart": "Shoulders",
+    "exercises": [
+      "Tricep Pushdown"
+    ]
+  },
+  {
+    "day": 5,
+    "bodyPart": "Arms",
+    "exercises": [
+      "Bicep Curl",
+      "Tricep Pushdown"
+    ]
+  },
+  {
+    "day": 6,
+    "bodyPart": "Rest",
+    "exercises": []
+  }
+]
