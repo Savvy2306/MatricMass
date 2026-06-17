@@ -14,6 +14,15 @@ object DateUtils {
         return displayFormat.format(Date())
     }
 
+    fun formatDisplayDate(dateStr: String): String {
+        val clean = dateStr.replace("Today, ", "").trim()
+        return if (clean == getTodayDateOnly()) {
+            "Today, $clean"
+        } else {
+            clean
+        }
+    }
+
     fun adjustDate(currentDateStr: String, daysOffset: Int): String {
         val cleanDate = currentDateStr.replace("Today, ", "").trim()
         return try {

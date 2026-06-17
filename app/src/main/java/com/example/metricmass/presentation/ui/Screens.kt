@@ -1246,8 +1246,7 @@ fun ExerciseAnalyticsScreen(
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Text("Arnold Press Log", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
-                            Text(log.date, color = PrimaryPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                            Text(DateUtils.formatDisplayDate(log.date), color = PrimaryPurple, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                         }
                         
                         Spacer(modifier = Modifier.height(8.dp))
@@ -1669,7 +1668,7 @@ fun MeasurementsScreen(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Column {
-                                Text(m.date, color = TextSecondary, fontSize = 11.sp)
+                                Text(DateUtils.formatDisplayDate(m.date), color = TextSecondary, fontSize = 11.sp)
                                 Spacer(modifier = Modifier.height(4.dp))
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Text("Weight: ", color = TextSecondary, fontSize = 13.sp)
@@ -2509,7 +2508,11 @@ fun PerformedWorkoutsScreen(
         Spacer(modifier = Modifier.height(16.dp))
 
         val list = state?.sessions ?: emptyList()
-        if (list.isEmpty()) {
+        val uniqueExercises = list
+            .flatMap { it.exercises }
+            .distinctBy { it.exerciseName }
+
+        if (uniqueExercises.isEmpty()) {
             Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Text(
                     text = "No performed workouts logged yet. Start logging to track your stats!",
@@ -2524,14 +2527,22 @@ fun PerformedWorkoutsScreen(
                 verticalArrangement = Arrangement.spacedBy(16.dp),
                 modifier = Modifier.fillMaxSize()
             ) {
-                items(list) { session ->
-                    PremiumCard {
+                items(uniqueExercises) { ex ->
+                    PremiumCard(
+                        modifier = Modifier.clickable {
+                            exerciseViewModel.selectExerciseForAnalytics(ex.exerciseName)
+                            navController.navigate("exercise_analytics")
+                        }
+                    ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f)
+                            ) {
                                 Box(
                                     modifier = Modifier
                                         .size(40.dp)
@@ -2542,38 +2553,24 @@ fun PerformedWorkoutsScreen(
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text("Workout Log", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                                    Text(session.date, color = TextSecondary, fontSize = 12.sp)
+                                    Text(
+                                        text = ex.exerciseName,
+                                        color = Color.White,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 16.sp
+                                    )
+                                    Text(
+                                        text = "${ex.targetMuscle} • ${ex.equipment}",
+                                        color = TextSecondary,
+                                        fontSize = 12.sp
+                                    )
                                 }
                             }
-                        }
-
-                        Spacer(modifier = Modifier.height(12.dp))
-                        Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF1F2937)))
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        Text("Select exercise below to view its statistics:", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Medium)
-                        Spacer(modifier = Modifier.height(8.dp))
-
-                        session.exercises.forEach { ex ->
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .clickable {
-                                        exerciseViewModel.selectExerciseForAnalytics(ex.exerciseName)
-                                        navController.navigate("exercise_analytics")
-                                    }
-                                    .padding(vertical = 6.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween,
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Text(ex.exerciseName, color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    Text("View Statistics", color = PrimaryPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
-                                    Spacer(modifier = Modifier.width(4.dp))
-                                    Icon(Icons.Default.KeyboardArrowRight, contentDescription = null, tint = PrimaryPurple, modifier = Modifier.size(14.dp))
-                                }
-                            }
+                            Icon(
+                                imageVector = Icons.Default.KeyboardArrowRight,
+                                contentDescription = "View Statistics",
+                                tint = PrimaryPurple
+                            )
                         }
                     }
                 }

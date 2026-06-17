@@ -55,25 +55,35 @@ class GetDashboardDataUseCase(private val repository: FitnessRepository) {
             // Filter measurements for trends based on filter (7D, 30D, 90D, 1Y)
             val sortedMeasurements = measurements.sortedBy { it.id }
             
-            val weightPoints = sortedMeasurements.map { TrendPoint(it.date.take(6), it.weight) }
-            val waistPoints = sortedMeasurements.map { TrendPoint(it.date.take(6), it.waist) }
-            val bicepsPoints = sortedMeasurements.map { TrendPoint(it.date.take(6), it.biceps) }
-            val bodyFatPoints = sortedMeasurements.map { TrendPoint(it.date.take(6), it.bodyFat) }
+            val weightPoints = sortedMeasurements.map { TrendPoint(it.date.replace("Today, ", "").take(6), it.weight) }
+            val waistPoints = sortedMeasurements.map { TrendPoint(it.date.replace("Today, ", "").take(6), it.waist) }
+            val bicepsPoints = sortedMeasurements.map { TrendPoint(it.date.replace("Today, ", "").take(6), it.biceps) }
+            val bodyFatPoints = sortedMeasurements.map { TrendPoint(it.date.replace("Today, ", "").take(6), it.bodyFat) }
 
             // Dynamic streaks
             val workoutStreak = StreakCalculator.calculateStreak(sessions.map { it.date })
             val dietStreak = StreakCalculator.calculateStreak(loggedDietDates)
 
-            // Top Improvements (calculated or statically matching the beautiful reference)
-            val improvements = if (sessions.isNotEmpty()) {
-                listOf(
-                    Improvement("Bench Press", "+15.0 kg"),
-                    Improvement("Squat", "+20.0 kg"),
-                    Improvement("Deadlift", "+25.0 kg")
-                )
-            } else {
-                emptyList()
+            // Dynamic Top Improvements based on actual logged session data
+            val sortedSessions = sessions.sortedBy { it.id } // Chronological order (oldest first)
+            val allLoggedExercises = sortedSessions.flatMap { session ->
+                session.exercises.map { it.copy(date = session.date) }
             }
+            val groupedByExercise = allLoggedExercises.groupBy { it.exerciseName }
+
+            val improvements = groupedByExercise.mapNotNull { (exerciseName, logs) ->
+                if (logs.size > 1) {
+                    val oldestWeight = logs.first().weightKg
+                    val newestWeight = logs.last().weightKg
+                    val diff = newestWeight - oldestWeight
+                    if (diff > 0f) {
+                        Improvement(exerciseName, "+${String.format(Locale.US, "%.1f", diff)} kg")
+                    } else null
+                } else null
+            }.sortedByDescending { 
+                val cleanText = it.changeText.replace("+", "").replace(" kg", "").trim()
+                cleanText.toFloatOrNull() ?: 0f
+            }.take(3)
 
             DashboardData(
                 profile = profile,
