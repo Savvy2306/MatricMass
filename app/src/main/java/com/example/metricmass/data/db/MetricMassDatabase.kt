@@ -496,7 +496,8 @@ class MetricMassDatabase(private val context: Context) : SQLiteOpenHelper(contex
                     weightKg = cursor.getFloat(cursor.getColumnIndexOrThrow("weightKg")),
                     sets = cursor.getInt(cursor.getColumnIndexOrThrow("sets")),
                     reps = cursor.getInt(cursor.getColumnIndexOrThrow("reps")),
-                    notes = cursor.getString(cursor.getColumnIndexOrThrow("notes"))
+                    notes = cursor.getString(cursor.getColumnIndexOrThrow("notes")),
+                    date = cursor.getString(cursor.getColumnIndexOrThrow("date"))
                 )
             )
         }

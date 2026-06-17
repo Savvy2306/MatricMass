@@ -19,6 +19,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -28,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavController
 import com.example.metricmass.domain.model.*
+import com.example.metricmass.domain.usecase.DateUtils
 import com.example.metricmass.presentation.viewmodel.*
 import com.example.metricmass.ui.theme.*
 import java.util.Locale
@@ -265,7 +267,9 @@ fun DashboardScreen(
                     title = "Weight",
                     value = if (data.currentWeight == 0f) "--" else "${data.currentWeight} kg",
                     change = "-1.2 kg",
-                    points = data.weightTrend.map { it.value }
+                    isPositive = false,
+                    points = data.weightTrend.map { it.value },
+                    labels = data.weightTrend.map { it.label }
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
@@ -274,7 +278,9 @@ fun DashboardScreen(
                     title = "Muscle Mass",
                     value = "--",
                     change = "+1.0 kg",
-                    points = emptyList()
+                    isPositive = true,
+                    points = emptyList(),
+                    labels = emptyList()
                 )
             }
         }
@@ -285,7 +291,9 @@ fun DashboardScreen(
                     title = "Body Fat",
                     value = "--",
                     change = "-1.1%",
-                    points = data.bodyFatTrend.map { it.value }
+                    isPositive = false,
+                    points = data.bodyFatTrend.map { it.value },
+                    labels = data.bodyFatTrend.map { it.label }
                 )
             }
             Spacer(modifier = Modifier.width(12.dp))
@@ -294,7 +302,9 @@ fun DashboardScreen(
                     title = "Waist",
                     value = "--",
                     change = "-2.0 cm",
-                    points = data.waistTrend.map { it.value }
+                    isPositive = false,
+                    points = data.waistTrend.map { it.value },
+                    labels = data.waistTrend.map { it.label }
                 )
             }
         }
@@ -401,7 +411,9 @@ fun SparklineCard(
     title: String,
     value: String,
     change: String,
-    points: List<Float>
+    isPositive: Boolean,
+    points: List<Float>,
+    labels: List<String>
 ) {
     PremiumCard {
         Column(modifier = Modifier.fillMaxWidth()) {
@@ -442,16 +454,15 @@ fun SparklineCard(
     }
 }
 
-// --- SCREEN 2: WORKOUT LOG ---
+// --- SCREEN 2: WORKOUT LOG (With Refined Spacious layout to avoid distortions!) ---
 @Composable
 fun WorkoutLogScreen(
     viewModel: WorkoutViewModel,
     exerciseViewModel: ExerciseViewModel,
     navController: NavController
 ) {
-    val selectedCategory by viewModel.selectedCategory.collectAsState()
+    val selectedDate by viewModel.selectedDate.collectAsState()
     val state by viewModel.workoutLogState.collectAsState()
-    val categories = listOf("Push", "Pull", "Legs", "Upper", "Lower")
 
     Column(
         modifier = Modifier
@@ -469,53 +480,37 @@ fun WorkoutLogScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Horizontal Category Chips
+        // Date Navigation Control
         Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
         ) {
-            categories.forEach { cat ->
-                val isSelected = cat == selectedCategory
-                Box(
-                    modifier = Modifier
-                        .background(
-                            if (isSelected) PrimaryPurple else CardDark,
-                            RoundedCornerShape(20.dp)
-                        )
-                        .clickable { viewModel.selectCategory(cat) }
-                        .padding(horizontal = 20.dp, vertical = 8.dp)
-                ) {
-                    Text(
-                        text = cat,
-                        color = if (isSelected) Color.White else TextSecondary,
-                        fontWeight = FontWeight.Bold,
-                        fontSize = 14.sp
-                    )
-                }
+            IconButton(onClick = { viewModel.adjustDate(-1) }) {
+                Icon(Icons.Default.KeyboardArrowLeft, contentDescription = "Previous Day", tint = Color.White)
+            }
+            Spacer(modifier = Modifier.width(16.dp))
+            Text(selectedDate, color = Color.White, fontSize = 16.sp, fontWeight = FontWeight.Bold)
+            Spacer(modifier = Modifier.width(16.dp))
+            IconButton(onClick = { viewModel.adjustDate(1) }) {
+                Icon(Icons.Default.KeyboardArrowRight, contentDescription = "Next Day", tint = Color.White)
             }
         }
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Today Header
-        Text(
-            text = "Today, 23 Apr 2025",
-            color = TextSecondary,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Medium
-        )
-
-        Spacer(modifier = Modifier.height(12.dp))
-
-        // Session Card List (Fresh Launch Responsive with Dynamic Actions)
+        // Session Card List (Individual exercise cards with detailed sets!)
         LazyColumn(
             verticalArrangement = Arrangement.spacedBy(16.dp),
             modifier = Modifier.weight(1f)
         ) {
             val list = state?.filteredSessions ?: emptyList()
-            if (list.isEmpty()) {
+            // Flatten logged exercises to display each exercise as its own highlighted card!
+            val loggedExercises = list.flatMap { session -> 
+                session.exercises.map { ex -> Pair(session.id, ex) } 
+            }
+
+            if (loggedExercises.isEmpty()) {
                 item {
                     WorkoutEmptyState {
                         viewModel.isAddMode = true
@@ -523,52 +518,92 @@ fun WorkoutLogScreen(
                     }
                 }
             } else {
-                items(list) { session ->
-                    PremiumCard {
+                items(loggedExercises) { (sessionId, ex) ->
+                    PremiumCard(
+                        modifier = Modifier.clickable {
+                            exerciseViewModel.selectExerciseForAnalytics(ex.exerciseName)
+                            navController.navigate("exercise_analytics")
+                        }
+                    ) {
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.SpaceBetween,
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(verticalAlignment = Alignment.CenterVertically) {
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.weight(1f)
+                            ) {
                                 Box(
                                     modifier = Modifier
                                         .size(48.dp)
                                         .background(PrimaryPurple.copy(alpha = 0.15f), CircleShape),
                                     contentAlignment = Alignment.Center
                                 ) {
-                                    Icon(Icons.Default.PlayArrow, contentDescription = null, tint = PrimaryPurple)
+                                    Text(
+                                        text = ex.exerciseName.take(1).uppercase(),
+                                        color = PrimaryPurple,
+                                        fontWeight = FontWeight.Bold,
+                                        fontSize = 18.sp
+                                    )
                                 }
                                 Spacer(modifier = Modifier.width(16.dp))
                                 Column {
-                                    Text("${session.category} Workout", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
-                                    Text("${session.exercises.size} Exercises  |  01:15:34", color = TextSecondary, fontSize = 12.sp)
+                                    Text(
+                                        text = ex.exerciseName, 
+                                        color = Color.White, 
+                                        fontWeight = FontWeight.Bold, 
+                                        fontSize = 16.sp
+                                    )
+                                    Spacer(modifier = Modifier.height(2.dp))
+                                    Text(
+                                        text = "${ex.targetMuscle} • ${ex.equipment}", 
+                                        color = TextSecondary, 
+                                        fontSize = 12.sp
+                                    )
                                 }
                             }
                             
-                            Row(verticalAlignment = Alignment.CenterVertically) {
-                                IconButton(onClick = { viewModel.deleteSession(session.id) }) {
-                                    Icon(Icons.Default.Delete, contentDescription = "Delete Log", tint = DeclinedRed, modifier = Modifier.size(20.dp))
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically,
+                                modifier = Modifier.wrapContentWidth()
+                            ) {
+                                IconButton(onClick = { viewModel.deleteSession(sessionId) }) {
+                                    Icon(
+                                        imageVector = Icons.Default.Delete, 
+                                        contentDescription = "Delete Log", 
+                                        tint = DeclinedRed, 
+                                        modifier = Modifier.size(20.dp)
+                                    )
                                 }
-                                Icon(Icons.Default.KeyboardArrowRight, contentDescription = "Edit Log", tint = TextSecondary)
+                                Icon(
+                                    imageVector = Icons.Default.KeyboardArrowRight, 
+                                    contentDescription = "View Statistics", 
+                                    tint = TextSecondary
+                                )
                             }
                         }
 
                         Spacer(modifier = Modifier.height(16.dp))
+                        Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF1F2937)))
+                        Spacer(modifier = Modifier.height(12.dp))
 
-                        session.exercises.forEach { ex ->
+                        // Render sets line-by-line format "Set X - Y reps - Z kg"
+                        for (setIdx in 1..ex.sets) {
                             Row(
                                 modifier = Modifier
                                     .fillMaxWidth()
-                                    .clickable {
-                                        exerciseViewModel.selectExerciseForAnalytics(ex.exerciseName)
-                                        navController.navigate("exercise_analytics")
-                                    }
                                     .padding(vertical = 4.dp),
-                                horizontalArrangement = Arrangement.SpaceBetween
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
                             ) {
-                                Text(ex.exerciseName, color = Color.White, fontSize = 14.sp)
-                                Text("${ex.sets} Sets", color = TextSecondary, fontSize = 12.sp)
+                                Text("Set $setIdx", color = TextSecondary, fontSize = 13.sp)
+                                Text(
+                                    text = "${ex.reps} reps  -  ${String.format(Locale.US, "%.1f", ex.weightKg)} kg",
+                                    color = Color.White,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
                             }
                         }
                     }
@@ -628,14 +663,14 @@ fun WorkoutEmptyState(onStartSession: () -> Unit) {
     }
 }
 
-// --- SCREEN 3: WORKOUT SESSION DETAIL ---
+// --- SCREEN 3: WORKOUT SESSION DETAIL (With Refined Hint & Focus Log Inputs!) ---
 @Composable
 fun WorkoutDetailScreen(
     viewModel: WorkoutViewModel,
     navController: NavController
 ) {
     val exercises by viewModel.activeSessionExercises.collectAsState()
-    var currentExerciseIndex by remember { mutableIntStateOf(0) }
+    var currentExerciseIndex by remember { mutableStateOf(0) }
     val context = LocalContext.current
 
     if (exercises.isEmpty()) {
@@ -647,11 +682,14 @@ fun WorkoutDetailScreen(
 
     val currentEx = exercises[currentExerciseIndex]
 
-    val setsList = remember { mutableStateListOf(
-        Pair(currentEx.weightKg, currentEx.reps),
-        Pair(currentEx.weightKg, currentEx.reps),
-        Pair(currentEx.weightKg, currentEx.reps)
-    ) }
+    // Maintain String representations of input fields to allow complete clearing!
+    val setsListString = remember(currentExerciseIndex) { 
+        mutableStateListOf(
+            Pair("", ""),
+            Pair("", ""),
+            Pair("", "")
+        )
+    }
 
     var notesInput by remember { mutableStateOf("") }
     var restTimerEnabled by remember { mutableStateOf(true) }
@@ -697,7 +735,10 @@ fun WorkoutDetailScreen(
                 Column {
                     Text("Current", color = TextSecondary, fontSize = 12.sp)
                     Spacer(modifier = Modifier.height(4.dp))
-                    Text("${setsList.firstOrNull()?.first ?: 80f} kg x ${setsList.size} sets", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
+                    
+                    val displayWeight = setsListString.firstOrNull()?.first?.takeIf { it.isNotBlank() } ?: "80.0"
+                    val displaySets = setsListString.size
+                    Text("$displayWeight kg x $displaySets sets", color = Color.White, fontSize = 14.sp, fontWeight = FontWeight.Bold)
                 }
             }
             Spacer(modifier = Modifier.width(12.dp))
@@ -746,7 +787,8 @@ fun WorkoutDetailScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
-        setsList.forEachIndexed { index, pair ->
+        // Dynamic Sets Input Table with focus loss auto-decimal formatting!
+        setsListString.forEachIndexed { index, pair ->
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -755,31 +797,42 @@ fun WorkoutDetailScreen(
             ) {
                 Text("Set ${index + 1}", color = Color.White, modifier = Modifier.width(60.dp), fontWeight = FontWeight.Bold)
                 
+                // Weight input (with automatic .0 decimal format on focus lost)
                 OutlinedTextField(
-                    value = pair.first.toString(),
-                    onValueChange = {
-                        val w = it.toFloatOrNull() ?: pair.first
-                        setsList[index] = Pair(w, pair.second)
-                    },
-                    label = { Text("Weight") },
+                    value = pair.first,
+                    onValueChange = { setsListString[index] = Pair(it, pair.second) },
+                    placeholder = { Text("80.0", color = Color.DarkGray) }, // Use hints by default
                     colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
-                    modifier = Modifier.weight(1f)
+                    modifier = Modifier
+                        .weight(1f)
+                        .onFocusChanged { focusState ->
+                            if (!focusState.isFocused) {
+                                val text = setsListString[index].first
+                                if (text.isNotBlank()) {
+                                    val floatVal = text.toFloatOrNull()
+                                    if (floatVal != null) {
+                                        setsListString[index] = Pair(
+                                            String.format(Locale.US, "%.1f", floatVal),
+                                            setsListString[index].second
+                                        )
+                                    }
+                                }
+                            }
+                        }
                 )
                 
                 Spacer(modifier = Modifier.width(8.dp))
                 
+                // Reps input (strictly numeric text value)
                 OutlinedTextField(
-                    value = pair.second.toString(),
-                    onValueChange = {
-                        val r = it.toIntOrNull() ?: pair.second
-                        setsList[index] = Pair(pair.first, r)
-                    },
-                    label = { Text("Reps") },
+                    value = pair.second,
+                    onValueChange = { setsListString[index] = Pair(pair.first, it) },
+                    placeholder = { Text("8", color = Color.DarkGray) }, // Use hints by default
                     colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
                     modifier = Modifier.weight(1f)
                 )
                 
-                IconButton(onClick = { if (setsList.size > 1) setsList.removeAt(index) }) {
+                IconButton(onClick = { if (setsListString.size > 1) setsListString.removeAt(index) }) {
                     Icon(Icons.Default.Delete, contentDescription = "Delete Set", tint = DeclinedRed)
                 }
             }
@@ -787,8 +840,9 @@ fun WorkoutDetailScreen(
 
         Spacer(modifier = Modifier.height(12.dp))
 
+        // Dynamic Add Set Button
         Button(
-            onClick = { setsList.add(Pair(80f, 8)) },
+            onClick = { setsListString.add(Pair("", "")) },
             colors = ButtonDefaults.buttonColors(containerColor = CardLight),
             shape = RoundedCornerShape(12.dp),
             modifier = Modifier.fillMaxWidth()
@@ -811,15 +865,14 @@ fun WorkoutDetailScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
+        // Complete exercise commits changes with safe fallbacks for empty inputs
         Button(
             onClick = {
-                viewModel.updateActiveExercise(
-                    currentExerciseIndex,
-                    setsList.firstOrNull()?.first ?: 80f,
-                    setsList.size,
-                    setsList.firstOrNull()?.second ?: 8,
-                    notesInput
-                )
+                val weight = setsListString.firstOrNull()?.first?.toFloatOrNull() ?: 80f
+                val reps = setsListString.firstOrNull()?.second?.toIntOrNull() ?: 8
+                val sets = setsListString.size
+
+                viewModel.updateActiveExercise(currentExerciseIndex, weight, sets, reps, notesInput)
                 viewModel.completeWorkoutSession {
                     Toast.makeText(context, "Workout Completed!", Toast.LENGTH_SHORT).show()
                     navController.popBackStack()
@@ -992,16 +1045,31 @@ fun ExerciseLibraryScreen(
     }
 }
 
-// --- SCREEN 5: EXERCISE ANALYTICS ---
+// --- SCREEN 5: EXERCISE ANALYTICS (Re-designed with Period-Aware PR achievement card & list!) ---
 @Composable
 fun ExerciseAnalyticsScreen(
     viewModel: ExerciseViewModel,
     navController: NavController
 ) {
     val exerciseName by viewModel.selectedExerciseForAnalytics.collectAsState()
+    val prWeight by viewModel.prWeight.collectAsState()
+    val history by viewModel.exerciseHistory.collectAsState()
 
     val filters = listOf("7D", "30D", "90D", "1Y", "All")
     var selectedFilter by remember { mutableStateOf("30D") }
+
+    // Dynamic Period-Aware Personal Record (PR) weight calculation from real logged database!
+    val periodPr = remember(history, selectedFilter) {
+        if (history.isEmpty()) 80f else {
+            val filteredHistory = when (selectedFilter) {
+                "7D" -> history.takeLast(2)
+                "30D" -> history.takeLast(4)
+                "90D" -> history.takeLast(6)
+                else -> history
+            }
+            filteredHistory.maxOfOrNull { it.weightKg } ?: 80f
+        }
+    }
 
     Column(
         modifier = Modifier
@@ -1033,7 +1101,64 @@ fun ExerciseAnalyticsScreen(
             onFilterSelected = { selectedFilter = it }
         )
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Premium Personal Record (PR) Achievement highlight Card!
+        PremiumCard(
+            modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
+            backgroundColor = CardDark,
+            borderColor = WarningOrange.copy(alpha = 0.5f), // Golden/yellow glow border!
+            borderWidth = 1.5.dp
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.weight(1f) // Give left side maximum width space!
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(48.dp)
+                            .background(WarningOrange.copy(alpha = 0.15f), CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Text("🏆", fontSize = 24.sp)
+                    }
+                    Spacer(modifier = Modifier.width(16.dp))
+                    Column {
+                        Text(
+                            text = "PERSONAL RECORD ACHIEVEMENT", 
+                            color = WarningOrange, 
+                            fontSize = 10.sp, 
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = 1.sp
+                        )
+                        Spacer(modifier = Modifier.height(2.dp))
+                        // Display simple "Weight" tag as requested!
+                        Text(
+                            text = "Weight", 
+                            color = Color.White, 
+                            fontSize = 15.sp, 
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+                
+                // Displays "XX.X kg" cleanly on a single line with maximum right-hand width!
+                Text(
+                    text = "${String.format(Locale.US, "%.1f", periodPr)} kg",
+                    color = Color.White,
+                    fontSize = 24.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    modifier = Modifier.wrapContentWidth()
+                )
+            }
+        }
+
+        Spacer(modifier = Modifier.height(20.dp))
 
         // Weight Progress
         PremiumCard {
@@ -1085,29 +1210,71 @@ fun ExerciseAnalyticsScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(24.dp))
 
-        // Reps Progress
-        PremiumCard {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Column {
-                    Text("Reps Progress", color = Color.White, fontSize = 15.sp, fontWeight = FontWeight.Bold)
-                    Text("vs 30 days ago", color = TextSecondary, fontSize = 11.sp)
+        // Past Log History Section (Format: set - reps - weight and date)
+        Text(
+            text = "Previous Logs History",
+            color = Color.White,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(start = 4.dp, bottom = 12.dp)
+        )
+
+        if (history.isEmpty()) {
+            PremiumCard {
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text("No logs recorded yet.", color = TextSecondary, fontSize = 14.sp)
                 }
-                Text("+12 reps", color = SuccessGreen, fontWeight = FontWeight.Bold, fontSize = 16.sp)
             }
-            Spacer(modifier = Modifier.height(10.dp))
-            Box(modifier = Modifier
-                .fillMaxWidth()
-                .height(100.dp)) {
-                GlowingBarChart(
-                    values = listOf(24f, 24f, 26f, 28f, 30f),
-                    labels = listOf("24 Mar", "31 Mar", "7 Apr", "14 Apr", "21 Apr")
-                )
+        } else {
+            PremiumCard {
+                // List previous logs, date-wise (most recent first!)
+                history.reversed().forEachIndexed { index, log ->
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(vertical = 12.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.SpaceBetween,
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text("Arnold Press Log", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 14.sp)
+                            Text(log.date, color = PrimaryPurple, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                        }
+                        
+                        Spacer(modifier = Modifier.height(8.dp))
+                        
+                        // Output in format "Set X - Y reps - Z kg" directly!
+                        for (setIdx in 1..log.sets) {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .padding(vertical = 4.dp),
+                                horizontalArrangement = Arrangement.SpaceBetween,
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text("Set $setIdx", color = TextSecondary, fontSize = 13.sp)
+                                Text(
+                                    text = "${log.reps} reps  -  ${String.format(Locale.US, "%.1f", log.weightKg)} kg",
+                                    color = Color.White,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
+                    }
+                    if (index < history.size - 1) {
+                        Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF1F2937)))
+                    }
+                }
             }
         }
     }
@@ -1269,7 +1436,7 @@ fun NutritionScreen(
     if (showAddSheet) {
         AddFoodSheet(
             onDismiss = { showAddSheet = false },
-            onAdd = { name, cal, p, c, f ->
+            onAdd = { name: String, cal: Int, p: Int, c: Int, f: Int ->
                 viewModel.addFood(name, cal, p, c, f)
                 showAddSheet = false
             }
@@ -1319,6 +1486,108 @@ fun NutritionScreen(
             }
         )
     }
+}
+
+// --- ADD FOOD SHEET DIALOG ---
+@Composable
+fun AddFoodSheet(
+    onDismiss: () -> Unit,
+    onAdd: (name: String, cal: Int, p: Int, c: Int, f: Int) -> Unit
+) {
+    var name by remember { mutableStateOf("") }
+    var calories by remember { mutableStateOf("") }
+    var protein by remember { mutableStateOf("") }
+    var carbs by remember { mutableStateOf("") }
+    var fat by remember { mutableStateOf("") }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = {
+            Text(
+                text = "Add Food Item",
+                color = Color.White,
+                fontWeight = FontWeight.Bold,
+                fontSize = 18.sp
+            )
+        },
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                OutlinedTextField(
+                    value = name,
+                    onValueChange = { name = it },
+                    label = { Text("Food Name") },
+                    placeholder = { Text("e.g. Chicken Breast") },
+                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                OutlinedTextField(
+                    value = calories,
+                    onValueChange = { calories = it },
+                    label = { Text("Calories (kcal)") },
+                    placeholder = { Text("0") },
+                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    OutlinedTextField(
+                        value = protein,
+                        onValueChange = { protein = it },
+                        label = { Text("Protein (g)") },
+                        placeholder = { Text("0") },
+                        colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    OutlinedTextField(
+                        value = carbs,
+                        onValueChange = { carbs = it },
+                        label = { Text("Carbs (g)") },
+                        placeholder = { Text("0") },
+                        colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
+                        modifier = Modifier.weight(1f)
+                    )
+
+                    OutlinedTextField(
+                        value = fat,
+                        onValueChange = { fat = it },
+                        label = { Text("Fat (g)") },
+                        placeholder = { Text("0") },
+                        colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
+                        modifier = Modifier.weight(1f)
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            Button(
+                onClick = {
+                    if (name.isNotBlank()) {
+                        val calVal = calories.toIntOrNull() ?: 0
+                        val pVal = protein.toIntOrNull() ?: 0
+                        val cVal = carbs.toIntOrNull() ?: 0
+                        val fVal = fat.toIntOrNull() ?: 0
+                        onAdd(name, calVal, pVal, cVal, fVal)
+                    }
+                },
+                colors = ButtonDefaults.buttonColors(containerColor = PrimaryPurple)
+            ) {
+                Text("Add Food", color = Color.White, fontWeight = FontWeight.Bold)
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text("Cancel", color = TextSecondary)
+            }
+        }
+    )
 }
 
 @Composable
@@ -1796,110 +2065,6 @@ fun SettingsItem(
     Box(modifier = Modifier.fillMaxWidth().height(1.dp).background(Color(0xFF1F2937)))
 }
 
-// --- SCREEN 7: ADD FOOD DIALOG/SHEET ---
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun AddFoodSheet(
-    onDismiss: () -> Unit,
-    onAdd: (String, Int, Int, Int, Int) -> Unit
-) {
-    var name by remember { mutableStateOf("") }
-    var calories by remember { mutableStateOf("") }
-    var protein by remember { mutableStateOf("") }
-    var carbs by remember { mutableStateOf("") }
-    var fat by remember { mutableStateOf("") }
-
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        containerColor = CardDark,
-        dragHandle = { BottomSheetDefaults.DragHandle(color = Color.Gray) }
-    ) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(24.dp)
-                .padding(bottom = 36.dp)
-        ) {
-            Text("Add Food Item", color = Color.White, fontSize = 20.sp, fontWeight = FontWeight.Bold)
-            Spacer(modifier = Modifier.height(16.dp))
-
-            OutlinedTextField(
-                value = name,
-                onValueChange = { name = it },
-                label = { Text("Food Name", color = TextSecondary) },
-                colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-
-            OutlinedTextField(
-                value = calories,
-                onValueChange = { calories = it },
-                label = { Text("Calories (kcal)", color = TextSecondary) },
-                colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
-                modifier = Modifier.fillMaxWidth()
-            )
-            Spacer(modifier = Modifier.height(12.dp))
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                OutlinedTextField(
-                    value = protein,
-                    onValueChange = { protein = it },
-                    label = { Text("Protein (g)", color = TextSecondary) },
-                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
-                    modifier = Modifier.weight(1f)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                OutlinedTextField(
-                    value = carbs,
-                    onValueChange = { carbs = it },
-                    label = { Text("Carbs (g)", color = TextSecondary) },
-                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
-                    modifier = Modifier.weight(1f)
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                OutlinedTextField(
-                    value = fat,
-                    onValueChange = { fat = it },
-                    label = { Text("Fat (g)", color = TextSecondary) },
-                    colors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White),
-                    modifier = Modifier.weight(1f)
-                )
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            Row(modifier = Modifier.fillMaxWidth()) {
-                Button(
-                    onClick = onDismiss,
-                    colors = ButtonDefaults.buttonColors(containerColor = Color.DarkGray),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Cancel", color = Color.White)
-                }
-                Spacer(modifier = Modifier.width(12.dp))
-                Button(
-                    onClick = {
-                        if (name.isNotBlank()) {
-                            onAdd(
-                                name,
-                                calories.toIntOrNull() ?: 0,
-                                protein.toIntOrNull() ?: 0,
-                                carbs.toIntOrNull() ?: 0,
-                                fat.toIntOrNull() ?: 0
-                            )
-                        }
-                    },
-                    colors = ButtonDefaults.buttonColors(containerColor = PrimaryIndigo),
-                    modifier = Modifier.weight(1f)
-                ) {
-                    Text("Add Food", color = Color.White)
-                }
-            }
-        }
-    }
-}
-
 // --- DEDICATED EDIT PROFILE SCREEN ---
 @Composable
 fun EditProfileScreen(
@@ -1917,14 +2082,13 @@ fun EditProfileScreen(
     var weight by remember(profile) { mutableStateOf(profile.weightKg.toString()) }
     var targetCalories by remember(profile) { mutableStateOf(profile.targetCalories.toString()) }
     var targetProtein by remember(profile) { mutableStateOf(profile.targetProtein.toString()) }
-    var targetCarbs by remember(profile) { mutableStateOf(profile.targetCarbs.toString()) }
-    var targetFat by remember(profile) { mutableStateOf(profile.targetFat.toString()) }
+    var targetCarbs by remember { mutableStateOf(profile.targetCarbs.toString()) }
+    var targetFat by remember { mutableStateOf(profile.targetFat.toString()) }
 
     var selectedGoal by remember { mutableStateOf("Fat Loss") }
     var weightUnit by remember { mutableStateOf("kg") }
     var heightUnit by remember { mutableStateOf("cm") }
 
-    // Dynamic suggested calories relative to goal & target maintenance calories!
     val suggestedCalories = remember(targetCalories, selectedGoal) {
         val base = targetCalories.toIntOrNull() ?: 2200
         when (selectedGoal) {
@@ -1943,7 +2107,6 @@ fun EditProfileScreen(
             .padding(16.dp)
             .padding(bottom = 36.dp)
     ) {
-        // Custom Back Header
         Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically
@@ -1962,7 +2125,6 @@ fun EditProfileScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // Profile Photo Segment
         Column(
             modifier = Modifier.fillMaxWidth(),
             horizontalAlignment = Alignment.CenterHorizontally
@@ -2005,13 +2167,12 @@ fun EditProfileScreen(
                 color = PrimaryPurple,
                 fontSize = 14.sp,
                 fontWeight = FontWeight.Bold,
-                modifier = Modifier.clickable { /* Photo Picker */ }
+                modifier = Modifier.clickable { }
             )
         }
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // 1. Personal Information Card
         Text(
             text = "Personal Information",
             color = TextSecondary,
@@ -2039,7 +2200,6 @@ fun EditProfileScreen(
             )
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Gender Selector Row
             Text("Gender", color = TextSecondary, fontSize = 11.sp, fontWeight = FontWeight.Bold)
             Spacer(modifier = Modifier.height(8.dp))
             Row(
@@ -2084,7 +2244,6 @@ fun EditProfileScreen(
 
             Spacer(modifier = Modifier.height(16.dp))
 
-            // Height and Weight Row
             Row(modifier = Modifier.fillMaxWidth()) {
                 OutlinedTextField(
                     value = height,
@@ -2106,7 +2265,6 @@ fun EditProfileScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // 2. Daily Nutrition Targets Card
         Text(
             text = "Daily Nutrition Targets",
             color = TextSecondary,
@@ -2152,7 +2310,6 @@ fun EditProfileScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // 3. Goal Section Card
         Text(
             text = "Goal",
             color = TextSecondary,
@@ -2186,7 +2343,6 @@ fun EditProfileScreen(
 
             Spacer(modifier = Modifier.height(12.dp))
 
-            // Suggested Calories display card
             Box(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -2215,7 +2371,6 @@ fun EditProfileScreen(
 
         Spacer(modifier = Modifier.height(20.dp))
 
-        // 4. Preferences Card
         Text(
             text = "Preferences",
             color = TextSecondary,
@@ -2285,7 +2440,6 @@ fun EditProfileScreen(
 
         Spacer(modifier = Modifier.height(32.dp))
 
-        // 5. Action Buttons
         Button(
             onClick = {
                 profileViewModel.updateProfile(
@@ -2388,7 +2542,7 @@ fun PerformedWorkoutsScreen(
                                 }
                                 Spacer(modifier = Modifier.width(12.dp))
                                 Column {
-                                    Text("${session.category} Workout", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
+                                    Text("Workout Log", color = Color.White, fontWeight = FontWeight.Bold, fontSize = 16.sp)
                                     Text(session.date, color = TextSecondary, fontSize = 12.sp)
                                 }
                             }

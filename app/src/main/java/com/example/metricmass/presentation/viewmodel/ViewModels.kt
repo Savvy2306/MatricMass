@@ -80,12 +80,12 @@ class WorkoutViewModel(
     private val repository: FitnessRepository
 ) : ViewModel() {
 
-    private val _selectedCategory = MutableStateFlow("Push")
-    val selectedCategory: StateFlow<String> = _selectedCategory.asStateFlow()
+    private val _selectedDate = MutableStateFlow(DateUtils.getTodayString())
+    val selectedDate: StateFlow<String> = _selectedDate.asStateFlow()
 
-    val workoutLogState: StateFlow<WorkoutLogState?> = _selectedCategory
-        .flatMapLatest { category ->
-            getWorkoutLogUseCase(category)
+    val workoutLogState: StateFlow<WorkoutLogState?> = _selectedDate
+        .flatMapLatest { date ->
+            getWorkoutLogUseCase(date)
         }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), null)
 
@@ -97,12 +97,12 @@ class WorkoutViewModel(
 
     // Current exercise name being added/edited
     var activeExerciseName by mutableStateOf("")
-    var activeExerciseCategory by mutableStateOf("Push")
+    var activeExerciseCategory by mutableStateOf("Daily Workout")
     var activeExerciseMuscle by mutableStateOf("Chest")
     var activeExerciseEquipment by mutableStateOf("Barbell")
 
-    fun selectCategory(category: String) {
-        _selectedCategory.value = category
+    fun adjustDate(daysOffset: Int) {
+        _selectedDate.value = DateUtils.adjustDate(_selectedDate.value, daysOffset)
     }
 
     fun startNewSession(category: String, defaultExercises: List<String>) {
@@ -179,8 +179,8 @@ class WorkoutViewModel(
             val exercises = _activeSessionExercises.value
             if (exercises.isNotEmpty()) {
                 val session = WorkoutSession(
-                    date = "Today, 23 Apr 2025",
-                    category = _selectedCategory.value,
+                    date = _selectedDate.value,
+                    category = "Daily Workout",
                     durationSeconds = 4534, // 01:15:34
                     exercises = exercises
                 )
@@ -227,6 +227,11 @@ class ExerciseViewModel(
             }
         }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
+    // Dynamically calculate the highest weight logged ever for this exercise (Personal Record!)
+    val prWeight: StateFlow<Float> = exerciseHistory.map { history ->
+        history.maxOfOrNull { it.weightKg } ?: 80f // Fallback to 80f standard if no history yet!
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 80f)
+
     fun setSearchQuery(query: String) {
         _searchQuery.value = query
     }
@@ -259,7 +264,7 @@ class NutritionViewModel(
     private val repository: FitnessRepository
 ) : ViewModel() {
 
-    private val _todayDate = MutableStateFlow("Today, 23 Apr 2025")
+    private val _todayDate = MutableStateFlow(DateUtils.getTodayString())
     val todayDate: StateFlow<String> = _todayDate.asStateFlow()
 
     val nutritionStats: StateFlow<NutritionStats?> = _todayDate
@@ -290,25 +295,7 @@ class NutritionViewModel(
     }
 
     fun adjustDate(daysOffset: Int) {
-        val cleanDate = _todayDate.value.replace("Today, ", "").trim()
-        val sdf = SimpleDateFormat("d MMM yyyy", Locale.US)
-        try {
-            val date = sdf.parse(cleanDate) ?: Date()
-            val cal = Calendar.getInstance().apply {
-                time = date
-                add(Calendar.DAY_OF_YEAR, daysOffset)
-            }
-            val newDateStr = sdf.format(cal.time)
-            
-            // If the calculated date matches 23 Apr 2025 (today), format as "Today, 23 Apr 2025"
-            if (newDateStr == "23 Apr 2025") {
-                _todayDate.value = "Today, 23 Apr 2025"
-            } else {
-                _todayDate.value = newDateStr
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
-        }
+        _todayDate.value = DateUtils.adjustDate(_todayDate.value, daysOffset)
     }
 }
 
@@ -334,7 +321,7 @@ class MeasurementViewModel(
         viewModelScope.launch {
             repository.insertBodyMeasurement(
                 BodyMeasurement(
-                    date = "Today, 23 Apr 2025",
+                    date = DateUtils.getTodayString(),
                     weight = weight,
                     waist = waist,
                     biceps = biceps,

@@ -22,6 +22,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.example.metricmass.presentation.ui.*
+import com.example.metricmass.presentation.ui.EditProfileScreen // Explicit import to resolve compilation issue
 import com.example.metricmass.presentation.viewmodel.*
 import com.example.metricmass.ui.theme.BgDark
 import com.example.metricmass.ui.theme.CardDark

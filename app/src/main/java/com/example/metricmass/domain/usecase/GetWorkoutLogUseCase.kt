@@ -13,13 +13,9 @@ data class WorkoutLogState(
 
 class GetWorkoutLogUseCase(private val repository: FitnessRepository) {
 
-    operator fun invoke(categoryFilter: String): Flow<WorkoutLogState> {
+    operator fun invoke(dateFilter: String): Flow<WorkoutLogState> {
         return repository.getAllWorkoutSessions().map { sessions ->
-            val filtered = if (categoryFilter == "All") {
-                sessions
-            } else {
-                sessions.filter { it.category.equals(categoryFilter, ignoreCase = true) }
-            }
+            val filtered = sessions.filter { it.date == dateFilter }
             WorkoutLogState(
                 sessions = sessions,
                 filteredSessions = filtered

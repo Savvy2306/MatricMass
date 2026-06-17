@@ -38,17 +38,16 @@ data class Improvement(
 class GetDashboardDataUseCase(private val repository: FitnessRepository) {
 
     operator fun invoke(filter: String): Flow<DashboardData> {
-        val todayStr = "Today, 23 Apr 2025" // Fixed today date matching references!
         return combine(
             repository.getUserProfile(),
             repository.getAllWorkoutSessions(),
-            repository.getNutritionEntries(todayStr),
+            repository.getNutritionEntries(DateUtils.getTodayString()),
             repository.getBodyMeasurements(),
             repository.getAllLoggedNutritionDates()
         ) { profile, sessions, todayNutrition, measurements, loggedDietDates ->
 
             val totalWorkouts = sessions.size
-            val currentWeight = measurements.firstOrNull()?.weight ?: 0.0f // 0f if first-time empty state!
+            val currentWeight = measurements.firstOrNull()?.weight ?: profile.weightKg.toFloat() // Fallback to profile weight
 
             val calories = todayNutrition.sumOf { it.calories }
             val protein = todayNutrition.sumOf { it.protein }

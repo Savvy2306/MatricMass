@@ -8,14 +8,6 @@ object StreakCalculator {
 
     private val dateFormat = SimpleDateFormat("d MMM yyyy", Locale.US)
 
-    // Base today date fixed to 23 Apr 2025 matching the premium images
-    private val fixedToday: Date by lazy {
-        Calendar.getInstance().apply {
-            set(2025, Calendar.APRIL, 23, 0, 0, 0)
-            set(Calendar.MILLISECOND, 0)
-        }.time
-    }
-
     /**
      * Parse date string into a Date object.
      * Handles "Today, 23 Apr 2025" and other standard formats like "23 Apr 2025".
@@ -23,9 +15,9 @@ object StreakCalculator {
     fun parseDate(dateStr: String): Date {
         val cleanStr = dateStr.replace("Today, ", "").trim()
         return try {
-            dateFormat.parse(cleanStr) ?: fixedToday
+            dateFormat.parse(cleanStr) ?: Date()
         } catch (e: Exception) {
-            fixedToday
+            Date()
         }
     }
 
@@ -50,7 +42,7 @@ object StreakCalculator {
         val activeEpochDays = activeDates.map { TimeUnit.MILLISECONDS.toDays(it.time) }.toSet()
 
         // Today's epoch day
-        val todayEpoch = TimeUnit.MILLISECONDS.toDays(stripTime(fixedToday).time)
+        val todayEpoch = TimeUnit.MILLISECONDS.toDays(stripTime(Date()).time)
 
         var streak = 0
         var currentDay = todayEpoch

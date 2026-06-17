@@ -45,7 +45,8 @@ data class WorkoutSessionExercise(
     val weightKg: Float,
     val sets: Int,
     val reps: Int,
-    val notes: String = ""
+    val notes: String = "",
+    val date: String = ""
 )
 
 data class NutritionEntry(
