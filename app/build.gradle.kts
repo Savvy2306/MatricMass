@@ -4,11 +4,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.metricmass"
+    namespace = "com.sarnoetics.matricmass"
     compileSdk = 37
 
     defaultConfig {
-        applicationId = "com.example.metricmass"
+        applicationId = "com.sarnoetics.matricmass"
         minSdk = 30
         targetSdk = 35
         versionCode = 1
@@ -43,6 +43,7 @@ dependencies {
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)
+    implementation(libs.androidx.compose.ui.text.google.fonts)
     implementation(libs.androidx.compose.material3)
     
     // Navigation Compose
@@ -50,6 +51,10 @@ dependencies {
     
     // Gson
     implementation(libs.gson)
+
+    // Google Mobile Ads (AdMob) & Play Store In-App Updates
+    implementation(libs.play.services.ads)
+    implementation(libs.app.update.ktx)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.junit)

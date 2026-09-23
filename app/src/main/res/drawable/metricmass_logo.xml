@@ -1,0 +1,92 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/aapt"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="1024"
+    android:viewportHeight="1024">
+
+    <!-- 1. LEFT WING / RIBBON (Vibrant Magenta-Purple to Deep Blue) -->
+    <path
+        android:pathData="M106,148 L486,432 L372,508 L293,454 L293,732 L106,854 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="106"
+                android:startY="148"
+                android:endX="486"
+                android:endY="854"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FFB33DFE"/>
+                <item android:offset="0.35" android:color="#FF8A2BE2"/>
+                <item android:offset="0.7" android:color="#FF5635F4"/>
+                <item android:offset="1.0" android:color="#FF3841F6"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 1b. Left Wing Subtle Top Edge Highlight -->
+    <path
+        android:fillAlpha="0.15"
+        android:strokeAlpha="0.15"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M106,148 L486,432 L460,450 L106,182 Z"/>
+
+    <!-- 2. CENTER DIAGONAL CONNECTING FOLD (Separated by parallel gap on left, connects into right upright) -->
+    <path
+        android:pathData="M318,546 L714,310 L714,462 L318,704 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="318"
+                android:startY="704"
+                android:endX="714"
+                android:endY="310"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FF6330EC"/>
+                <item android:offset="0.45" android:color="#FF4C48F6"/>
+                <item android:offset="0.85" android:color="#FF2F74FD"/>
+                <item android:offset="1.0" android:color="#FF1D88FE"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 3. RIGHT INNER 3D VERTICAL EDGE (Depth shade along the fold) -->
+    <path
+        android:pathData="M714,440 L732,440 L732,736 L714,724 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="714"
+                android:startY="440"
+                android:endX="732"
+                android:endY="736"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FF1250C6"/>
+                <item android:offset="1.0" android:color="#FF0B3896"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 4. RIGHT WING / UPRIGHT (Royal Blue to Brilliant Sky Cyan) -->
+    <path
+        android:pathData="M714,440 L918,148 L918,854 L714,724 Z">
+        <aapt:attr name="android:fillColor">
+            <gradient
+                android:startX="714"
+                android:startY="724"
+                android:endX="918"
+                android:endY="148"
+                android:type="linear">
+                <item android:offset="0.0" android:color="#FF2462F6"/>
+                <item android:offset="0.45" android:color="#FF1A82FC"/>
+                <item android:offset="0.8" android:color="#FF00A2FE"/>
+                <item android:offset="1.0" android:color="#FF00D4FF"/>
+            </gradient>
+        </aapt:attr>
+    </path>
+
+    <!-- 4b. Right Wing Subtle Top Edge Highlight -->
+    <path
+        android:fillAlpha="0.15"
+        android:strokeAlpha="0.15"
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M714,440 L918,148 L918,182 L732,456 Z"/>
+
+</vector>
